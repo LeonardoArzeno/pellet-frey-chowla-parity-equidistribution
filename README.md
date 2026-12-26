@@ -1,4 +1,4 @@
-# The Pellet?Frey?Chowla Root-Number Identity, Power-Saving Parity Equidistribution for Thickened Frey Curves Down to ? > 1/3, and Elementary Obstructions in the F_q[T] <-> Z Analogy
+# The Pellet–Frey–Chowla Root-Number Identity, Power-Saving Parity Equidistribution for Thickened Frey Curves Down to θ > 1/3, and Elementary Obstructions in the F_q[T] ↔ Z Analogy
 
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
 **Date:** December 26, 2026 (`v1.0.0`)  
@@ -8,11 +8,11 @@
 
 ## Overview
 
-Establishes exact Pellet?Frey?Chowla local root-number identities for the twin-prime Frey curve E^{(n,1)}: y^2 = x(x-n)(x+2) and its thickened family E^{(n,q0)}: y^2 = x(x-n)(x+2q0), with the underlying Jacobi?M?bius identities formally verified in Lean 4 without sorry. Proves minimality at p = 2, Kodaira type III, conductor N = 32 n q_0 (n+2q_0), and w_2 = (-2/n)(-1)^{((n+1)/2)((q_0-1)/2)} via Tate's algorithm and Halberstadt's Table 1 (independently checked numerically on 128 curves across all 64 odd classes mod 16), collapsing the global root number to w(E^{(n,q0)}) = -(-2q0/n) mu(q0) mu(n) mu(n+2q0). Combines this with the Heath-Brown K=3 + Double Poisson + Kuznetsov engine of doi:10.5281/zenodo.25643595 and Dokchitser?Dokchitser parity to yield power-saving 50/50 equidistribution of corank_{Z_2} Sel_{2^inf}(E^{(n,q0)}) mod 2 down to theta > 1/3, alongside Lean-4-verified companion encapsulation obstructions (T^3+71T+209) and the exact Buium?Borger p-derivation Legendre formula (-1)^{binom(omega_3(n), 2)}.
+Establishes exact Pellet–Frey–Chowla local root-number identities for the twin-prime Frey curve E^{(n,1)}: y^2 = x(x-n)(x+2) and its thickened family E^{(n,q0)}: y^2 = x(x-n)(x+2q0), with the underlying Jacobi–Möbius identities formally verified in Lean 4 without sorry. Proves minimality at p = 2, Kodaira type III, conductor N = 32 n q_0 (n+2q_0), and w_2 = (-2/n)(-1)^{((n+1)/2)((q_0-1)/2)} via Tate's algorithm and Halberstadt's Table 1 (independently checked numerically on 128 curves across all 64 odd classes mod 16), collapsing the global root number to w(E^{(n,q0)}) = -(-2q0/n) mu(q0) mu(n) mu(n+2q0). Combines this with the Heath-Brown K=3 + Double Poisson + Kuznetsov engine of doi:10.5281/zenodo.25643595 and Dokchitser–Dokchitser parity to yield power-saving 50/50 equidistribution of corank_{Z_2} Sel_{2^inf}(E^{(n,q0)}) mod 2 down to θ > 1/3, alongside Lean-4-verified companion encapsulation obstructions (T^3+71T+209) and the exact Buium–Borger p-derivation Legendre formula (-1)^{binom(omega_3(n), 2)}.
 
 ## Scope and Dependencies
 
-Theorems 1.1, 1.2, and 1.4 are completely self-contained and unconditional (relying on Rohrlich 1993 and Halberstadt 1998, with core Jacobi?M?bius and companion encapsulation identities verified in Lean 4.32.0). Theorem 1.3 transfers the analytic engine of our companion preprint doi:10.5281/zenodo.25643595 (and Steps 2?3 of Paper 13) from Lambda to mu together with Dokchitser?Dokchitser (2010).
+Theorems 1.1, 1.2, and 1.4 are completely self-contained and unconditional (relying on Rohrlich 1993 and Halberstadt 1998, with core Jacobi–Möbius and companion encapsulation identities verified in Lean 4.32.0). Theorem 1.3 transfers the analytic engine of our companion preprint doi:10.5281/zenodo.25643595 (and Steps 2–3 of Paper 13) from Lambda to mu together with Dokchitser–Dokchitser (2010).
 
 ## Repository Contents & MD5 Checksums
 
