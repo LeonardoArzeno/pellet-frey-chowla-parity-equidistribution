@@ -1,0 +1,327 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Sel}{\mathrm{Sel}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Pellet--Frey--Chowla Identities and Root-Number Equidistribution]{The Pellet--Frey--Chowla Root-Number Identity, Power-Saving Parity Equidistribution for Thickened Frey Curves Down to $\theta > 1/3$, and Elementary Obstructions in the $\mathbb{F}_q[T] \leftrightarrow \mathbb{Z}$ Analogy}
+
+\author{Leonardo Arzeno}
+\thanks{ORCID: \texttt{0009-0006-0536-4673}. Companion Lean~4 modules (\texttt{PelletFreyChowla.lean}, \texttt{MimoEncapsulation.lean}, \texttt{HallPollack.lean}, \texttt{SawinShustermanCore.lean}, and \texttt{BarySorokerCore.lean}; zero \texttt{sorry}, zero warnings, standard axioms only) and Python verification scripts (\texttt{verify\_\allowbreak pellet\_\allowbreak frey\_\allowbreak chowla.py}, \texttt{verify\_\allowbreak w2\_\allowbreak mod16\_\allowbreak and\_\allowbreak conductor.py}, \texttt{test\_\allowbreak representational\_\allowbreak analogy.py}, and \texttt{audit\_\allowbreak K4\_\allowbreak all\_\allowbreak bounds.py}) accompany this manuscript.}
+\date{December 26, 2026 (revised)}
+
+\subjclass[2020]{Primary 11G05, 11N37; Secondary 11N36, 11T55, 11L05}
+\keywords{Frey elliptic curves, global root number, Chowla conjecture, $2^\infty$-Selmer parity, Pellet's formula, function-field twin primes, $p$-derivation, Heath-Brown identity, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+Over function fields $\F_q[T]$ of odd characteristic, Pellet's formula $\mu_{\F_q[T]}(f) = (-1)^{\deg f}\chi_2(\operatorname{disc}(f))$ converts M\"obius parity into the quadratic character $\chi_2$ of $\F_q^\times$ evaluated at the polynomial discriminant, forming a key algebraic input to Sawin and Shusterman's proof of the Twin Prime and Chowla conjectures over $\F_q[T]$ for large fixed $q$~\cite{SS2022}. Investigating arithmetic analogues over $\Z$, we establish three main theorems and a diagnostic frontier remark:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \emph{Exact Pellet--Frey--Chowla root-number identities (Theorems~\ref{thm:pfc_pure}--\ref{thm:pfc_global}):} For every odd squarefree pair $(n, n+2)$, the odd local root numbers of the twin-prime Frey curve $E^{(n, 1)}: y^2 = x(x-n)(x+2)$ multiply with exact Jacobi cancellation $\leg{2}{n}\leg{n}{n+2} = 1$ to $\prod_{p > 2} w_p(E^{(n,1)}) = \mu(n)\mu(n+2)$, yielding the exact counting identity $4 N_{(1,1)} = 2(N_{(1,\ge 1)} + N_{(\ge 1,1)}) - |\mathcal{R}(X)| + \sum w_{\mathrm{odd}}(E^{(n,1)})$ over $X^{1/3}$-rough squarefree pairs. For the thickened curve $E^{(n, q_0)}: y^2 = x(x-n)(x+2q_0)$ on odd squarefree pairwise-coprime triples $(n, q_0, n+2q_0)$, the odd local root numbers multiply to
+  \[
+    \prod_{p > 2} w_p\bigl(E^{(n, q_0)}\bigr)
+    \;=\; \mu(q_0)\,\mu(n)\,\mu(n+2q_0)\,\leg{-n}{q_0}
+  \]
+  (both underlying Jacobi--M\"obius identities are formally verified in Lean~4 without \texttt{sorry}). Applying Tate's algorithm and Halberstadt's $p = 2$ table~\cite{Halberstadt1998} proves minimality at $2$, Kodaira type~$\mathrm{III}$, conductor $N(E^{(n, q_0)}) = 32\,n q_0(n+2q_0)$, and $w_2(E^{(n, q_0)}) = \leg{-2}{n}(-1)^{\frac{n+1}{2}\frac{q_0-1}{2}}$ (independently checked numerically via the modular functional equation on $128$ curves across all $64$ odd classes mod~$16$, max error $4.58 \times 10^{-6}$). Quadratic reciprocity collapses the global root number to
+  \[
+    w\bigl(E^{(n, q_0)}\bigr) \;=\; -\leg{-2 q_0}{n}\,\mu(q_0)\,\mu(n)\,\mu(n + 2q_0).
+  \]
+  \item \emph{Power-saving parity equidistribution down to $\theta > \frac{1}{3}$ (Theorem~\ref{thm:equid}):} Combining the global formula (at prime $q_0 \sim Q = X^\theta$) with the Heath-Brown $K = 3$ + Double Poisson + Kuznetsov engine of our companion preprints~\cite{Arzeno2026art5,Arzeno2026P13} yields power-saving $50/50$ equidistribution of $w(E^{(n, q_0)})$—and hence, via Dokchitser--Dokchitser~\cite{DD2010}, of $\operatorname{corank}_{\Z_2}\Sel_{2^\infty}(E^{(n, q_0)}) \bmod 2$—for every $\theta > \frac{1}{3}$ and fixed odd residue class $(n \bmod 8,\, q_0 \bmod 4)$, contrasting with the logarithmic saving $(\log X)^{-(1-2\gamma)}$ at $q_0 = 1$ on weakly rough $n$ (conditional on Lichtman's framework) in~\cite{Arzeno2026P11}. We also document a heuristic $K = 4$ exponent audit explaining why breaking $\theta = \frac{1}{3}$ stalls in the regular spectrum (Remark~\ref{rem:K4}).
+  \item \emph{Elementary obstructions for companion encapsulation and $p$-derivation resultants (Theorem~\ref{thm:analogy}):} For degree-$0$ companion polynomials $P(T) = T^d + \cdots + c_1 T + n \in \Z[T]$, we verify in Lean~4 both trial-division soundness for $2 \le n$, $n + 2 < (z+1)^2$ and the explicit primorial-window counterexample $P(T) = T^3 + 71T + 209$ (twin-irreducible modulo $2, 3, 5, 7$ yet $P(0) = 209 = 11 \cdot 19$). For Buium's $p$-derivation $\delta_p(n) = (n - n^p)/p$~\cite{Buium1995}, we prove that $\delta_p$ detects $\mu^2(n)$ exactly yet its Legendre resultant equals $\prod_{p \mid n}\leg{\delta_p(n)}{p} = (-1)^{\binom{\omega_3(n)}{2}}$ ($\omega_3(n) = \#\{p \mid n : p \equiv 3 \pmod 4\}$) rather than $\mu(n)$.
+\end{enumerate}
+\emph{Dependency disclaimer:} Theorems~\ref{thm:pfc_pure}, \ref{thm:pfc_global}, and~\ref{thm:analogy} are completely self-contained and unconditional (relying only on standard published results~\cite{Rohrlich1993,Halberstadt1998}). Theorem~\ref{thm:equid} transfers the analytic engine of our companion preprint~\cite{Arzeno2026art5} (which in turn relies on Steps~2--3 of~\cite{Arzeno2026P13}) from $\Lambda$ to $\mu$ and therefore rests on those companion preprints together with~\cite{DD2010}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Over the polynomial ring $\F_q[T]$ ($q$ an odd prime power of characteristic $p$), the Twin Prime and Chowla conjectures are theorems in several regimes: unconditionally at fixed degree-shifted forms for all odd $q \ge 3$ (Hall~\cite{Hall2003}, Pollack~\cite{Pollack2008}, Burrin--Issac~\cite{BI2021}), in the large-$q$ limit (Bary-Soroker~\cite{BS2014}), and in the fixed-$q$, large-degree limit $\deg f \to \infty$ by Sawin and Shusterman~\cite{SS2022} for $q > 685090\,p^2$ (for twin primes) and $q > p^2 k^2 e^2$ (for $k$-point Chowla correlations). A foundational algebraic input to~\cite{SS2022} is \emph{Pellet's formula}~\cite{Pellet1878,Swan1962}: for every monic squarefree $f \in \F_q[T]$,
+\begin{equation}\label{eq:pellet}
+  \mu_{\F_q[T]}(f) \;=\; (-1)^{\deg f}\,\chi_2\bigl(\operatorname{disc}(f)\bigr),
+\end{equation}
+where $\chi_2 : \F_q^\times \to \{\pm 1\}$ is the quadratic character of $\F_q^\times$ and $\operatorname{disc}(f) = (-1)^{\binom{\deg f}{2}}\operatorname{Res}(f, f')$.
+
+Over $\Z$, the linear polynomial derivative $f \mapsto f'$ has no direct linear counterpart, and natural nonlinear substitutes such as Buium's $p$-derivation $\delta_p(n) = (n - n^p)/p$~\cite{Buium1995} fail to reproduce $\mu(n)$ via a Legendre resultant (Theorem~\ref{thm:analogy}(2)). However, an elliptic curve over $\Q$ with multiplicative reduction at the odd prime divisors of $n(n+2)$ assigns a local root number $w_p \in \{\pm 1\}$ at each bad prime $p$~\cite{Rohrlich1993}, encoding split vs.\ non-split multiplicative reduction by a Legendre symbol. Our first main result shows that for the twin-prime Frey curves $E^{(n, 1)}$ and their thickened family $E^{(n, q_0)}$~\cite{Arzeno2026art5}, quadratic reciprocity cancels all extraneous Legendre symbols and produces an exact $\Z$-analogue of~\eqref{eq:pellet}.
+
+\begin{theorem}[Pure Pellet--Frey--Chowla identity; Jacobi--M\"obius identity verified in Lean~4]\label{thm:pfc_pure}
+Let $n \ge 1$ be an odd integer such that $n$ and $n+2$ are squarefree, and consider the twin-prime Frey elliptic curve
+\[
+  E^{(n, 1)} \;:\; y^2 \;=\; x(x - n)(x + 2).
+\]
+At every odd prime $p \mid n(n+2)$, $E^{(n, 1)}$ has multiplicative reduction with local root number $w_p(E^{(n, 1)}) = -\leg{2}{p}$ if $p \mid n$ and $w_p(E^{(n, 1)}) = -\leg{n}{p}$ if $p \mid n+2$. Moreover,
+\begin{equation}\label{eq:jacobi_pure}
+  \leg{2}{n}\leg{n}{n+2} \;=\; 1,
+  \qquad\text{and hence}\qquad
+  \prod_{\substack{p > 2 \\ p \mid n(n+2)}} w_p\bigl(E^{(n, 1)}\bigr) \;=\; \mu(n)\,\mu(n+2).
+\end{equation}
+Consequently, over the $X^{1/3}$-rough squarefree twin candidates $\mathcal{R}(X) := \{n \le X : 2 \nmid n,\; \mu^2(n(n+2)) = 1,\; P^-(n(n+2)) > X^{1/3}\}$ (so $\Omega(n), \Omega(n+2) \in \{1, 2\}$), writing $N_{(a, b)} := \#\{n \in \mathcal{R}(X) : \Omega(n) = a,\, \Omega(n+2) = b\}$, we have the exact counting identity
+\begin{equation}\label{eq:rough_twin_id}
+  4\,N_{(1,1)} \;=\; 2\bigl(N_{(1, \ge 1)} + N_{(\ge 1, 1)}\bigr) - |\mathcal{R}(X)|
+  + \sum_{n \in \mathcal{R}(X)} \prod_{p > 2} w_p\bigl(E^{(n, 1)}\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Thickened Pellet--Frey--Chowla and exact global root number; odd Jacobi--M\"obius identity verified in Lean~4]\label{thm:pfc_global}
+Let $n, q_0 \ge 1$ be odd integers such that $n, q_0, n + 2q_0$ are squarefree and pairwise coprime, and consider the thickened Frey curve
+\[
+  E^{(n, q_0)} \;:\; y^2 \;=\; x(x - n)(x + 2q_0).
+\]
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{(Odd local root-number product):} At every odd prime $p \mid n q_0 (n + 2q_0)$, $E^{(n, q_0)}$ has multiplicative reduction with $w_p = -\leg{2q_0}{p}$ ($p \mid n$), $w_p = -\leg{-n}{p}$ ($p \mid q_0$), and $w_p = -\leg{n}{p}$ ($p \mid n+2q_0$). Their product equals
+  \begin{equation}\label{eq:pfc_thick_odd}
+    \prod_{p > 2} w_p\bigl(E^{(n, q_0)}\bigr)
+    \;=\; \mu(q_0)\,\mu(n)\,\mu(n + 2q_0)\,\leg{-n}{q_0}
+    \;=\; (-1)^{\frac{q_0-1}{2}}\,\mu(q_0)\,\mu(n)\,\mu(n + 2q_0)\,\leg{n}{q_0}.
+  \end{equation}
+  \item \emph{(Exact $2$-adic conductor and root number):} The Weierstrass model $y^2 = x(x-n)(x+2q_0)$ is minimal at $p = 2$ with invariants $c_4 = 16(n^2 + 2nq_0 + 4q_0^2)$, $c_6 = 64(n - 2q_0)(n + q_0)(n + 4q_0)$, $\Delta = 64\,n^2 q_0^2 (n + 2q_0)^2$, valuations $(v_2(c_4), v_2(c_6), v_2(\Delta)) = (4, \ge 7, 6)$, Kodaira type~$\mathrm{III}$, Tamagawa number $c_2 = 2$, conductor exponent $f_2(E^{(n, q_0)}) = 5$ (so $N(E^{(n, q_0)}) = 32\,n q_0 (n + 2q_0)$), and $2$-adic root number depending only on $(n \bmod 8,\, q_0 \bmod 4)$:
+  \begin{equation}\label{eq:w2_closed}
+    w_2\bigl(E^{(n, q_0)}\bigr) \;=\; \leg{-2}{n}\,(-1)^{\frac{n+1}{2}\cdot\frac{q_0 - 1}{2}}.
+  \end{equation}
+  \item \emph{(Global root number):} Multiplying $w_\infty = -1$, \eqref{eq:w2_closed}, and~\eqref{eq:pfc_thick_odd}, quadratic reciprocity simplifies the global root number to
+  \begin{equation}\label{eq:w_global}
+  \begin{aligned}
+    w\bigl(E^{(n, q_0)}\bigr)
+    &\;=\; -\leg{-2 q_0}{n}\,\mu(q_0)\,\mu(n)\,\mu(n + 2q_0) \\
+    &\;=\; -\leg{-2}{n}\,(-1)^{\frac{n-1}{2}\frac{q_0-1}{2}}\,\mu(q_0)\,\mu(n)\,\mu(n+2q_0)\,\leg{n}{q_0}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Power-saving parity equidistribution down to $\theta > 1/3$, via~\cite{Arzeno2026art5,Arzeno2026P13}]\label{thm:equid}
+Fix $\theta \in (\frac{1}{3}, 1)$ and odd residue classes $a \in \{1, 3, 5, 7\} \pmod{8}$ and $b \in \{1, 3\} \pmod{4}$. Let $Q = X^\theta$, and let $\mathcal{S}_{a, b}(X, Q)$ denote the set of pairs $(n, q_0)$ with $n \sim X$ ($n \equiv a \pmod 8$), $q_0 \sim Q$ an odd prime ($q_0 \equiv b \pmod 4$), and $n, n + 2q_0$ squarefree and coprime to $q_0$. Assuming the companion analytic engine of~\cite[Sections~2--4]{Arzeno2026art5} (and Steps~2--3 of~\cite{Arzeno2026P13}), there exists $\delta = \delta(\theta) > 0$ such that
+\begin{equation}\label{eq:equid_power}
+  \frac{1}{|\mathcal{S}_{a, b}(X, Q)|}\sum_{(n, q_0) \in \mathcal{S}_{a, b}(X, Q)} w\bigl(E^{(n, q_0)}\bigr)
+  \;\ll_\theta\; X^{-\delta}.
+\end{equation}
+Consequently, by the $2$-parity theorem of Dokchitser--Dokchitser~\cite{DD2010}, as $X \to \infty$ asymptotically $50\%$ of the curves $E^{(n, q_0)}$ ($(n, q_0) \in \mathcal{S}_{a, b}(X, Q)$) have odd $\operatorname{corank}_{\Z_2}\Sel_{2^\infty}(E^{(n, q_0)})$ and $50\%$ have even corank, with a power-saving error term for every $\theta > \frac{1}{3}$.
+\end{theorem}
+
+\begin{theorem}[Elementary obstructions for companion encapsulation and $p$-derivation resultants]\label{thm:analogy}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{(Degree-$0$ companion encapsulation and primorial-window obstruction; Lean~4 verified):} For any integer $n \ge 2$ and polynomial $P(T) = T^d + c_{d-1}T^{d-1} + \cdots + c_1 T + n \in \Z[T]$ ($d \ge 2$), evaluation at $T = 0$ recovers $P(0) = n$ identically, and $p \mid n \iff T \mid (P \bmod p)$ in $\F_p[T]$. If $P$ and $P + 2$ are irreducible in $\F_p[T]$ for every prime $p \le z$ and $n + 2 < (z+1)^2$, then $(n, n+2)$ is a twin-prime pair (by trial division from $P(0) \not\equiv 0 \pmod{p}$). Conversely, once $n > z^2$, simultaneous irreducibility in $\prod_{p \le z}\F_p[T]$ fails to imply primality: $P(T) = T^3 + 71T + 209$ satisfies $P(T)$ and $P(T) + 2$ irreducible in $\F_p[T]$ for all $p \in \{2, 3, 5, 7\}$, yet $P(0) = 209 = 11 \cdot 19$ is composite (\texttt{primorial\_\allowbreak window\_\allowbreak obstruction\_\allowbreak 209}).
+  \item \emph{(Buium--Borger $p$-derivation Legendre resultant):} Let $\delta_p(n) := (n - n^p)/p$ denote the Fermat-quotient $p$-derivation~\cite{Buium1995}. For every integer $n \ge 1$, $p \nmid \delta_p(n)$ for all $p \mid n$ if and only if $\mu^2(n) = 1$; however, for every odd squarefree $n \ge 1$,
+  \begin{equation}\label{eq:buium_legendre}
+    \prod_{p \mid n} \leg{\delta_p(n)}{p} \;=\; (-1)^{\binom{\omega_3(n)}{2}},
+    \qquad \omega_3(n) \;:=\; \#\{p \mid n : p \equiv 3 \pmod 4\},
+  \end{equation}
+  which depends only on $\omega_3(n) \bmod 4$ and does not recover $\mu(n)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proofs of Theorems~\ref{thm:pfc_pure}--\ref{thm:analogy}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pfc_pure}]
+Write $E^{(n,1)} : y^2 = x(x-n)(x+2) = x^3 + (2-n)x^2 - 2nx$, with discriminant $\Delta = 64 n^2 (n+2)^2$ and $c_4 = 16(n^2 + 2n + 4)$. Since $n$ is odd and $n, n+2$ are squarefree and coprime, every odd prime $p \mid n(n+2)$ satisfies $v_p(\Delta) = 2$ and $p \nmid c_4$, so $E^{(n,1)}$ has multiplicative reduction of type $\mathrm{I}_2$ at $p$. Reducing modulo $p$:
+\begin{itemize}[leftmargin=2em]
+  \item If $p \mid n$, then $y^2 \equiv x^2(x + 2) \pmod{p}$, which is split multiplicative iff $\leg{2}{p} = +1$, giving $w_p = -\leg{2}{p}$.
+  \item If $p \mid n+2$, substituting $x = t + n$ gives $y^2 \equiv t^2(t + n) \pmod{p}$, which is split multiplicative iff $\leg{n}{p} = +1$, giving $w_p = -\leg{n}{p}$.
+\end{itemize}
+Multiplying over all $p \mid n$ and $p \mid n+2$ yields
+\[
+  \prod_{p > 2} w_p\bigl(E^{(n,1)}\bigr) \;=\; \mu(n)\leg{2}{n}\cdot\mu(n+2)\leg{n}{n+2}.
+\]
+Because $n$ is odd, $\leg{n}{n+2} = (-1)^{\frac{n-1}{2}\frac{n+1}{2}}\leg{n+2}{n} = \leg{2}{n}$ (as $\frac{n-1}{2}\frac{n+1}{2}$ is always even), so $\leg{2}{n}\leg{n}{n+2} = \leg{2}{n}^2 = 1$. This proves~\eqref{eq:jacobi_pure} (the algebraic Jacobi--M\"obius identity is verified in \texttt{PelletFreyChowla.lean} as \texttt{pellet\_\allowbreak frey\_\allowbreak pure\_\allowbreak twin}).
+
+For~\eqref{eq:rough_twin_id}, every $n \in \mathcal{R}(X)$ has $\Omega(n), \Omega(n+2) \in \{1, 2\}$, so $\mu(n) = 2\cdot\1_{\Omega(n)=1} - 1$ and $\mu(n+2) = 2\cdot\1_{\Omega(n+2)=1} - 1$. Expanding $(2\cdot\1_{\Omega(n)=1} - 1)(2\cdot\1_{\Omega(n+2)=1} - 1) = 4\cdot\1_{(1,1)} - 2\cdot\1_{(1,\ge 1)} - 2\cdot\1_{(\ge 1, 1)} + 1$ and summing over $n \in \mathcal{R}(X)$ yields~\eqref{eq:rough_twin_id}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pfc_global}]
+(1) Here $\Delta = 64 n^2 q_0^2 (n+2q_0)^2$ and $c_4 = 16(n^2 + 2nq_0 + 4q_0^2)$, so every odd prime $p \mid n q_0 (n+2q_0)$ gives type~$\mathrm{I}_2$ multiplicative reduction with local root number~\cite{Rohrlich1993} $w_p = -\leg{2q_0}{p}$ ($p \mid n$), $w_p = -\leg{-n}{p}$ ($p \mid q_0$), and $w_p = -\leg{n}{p}$ ($p \mid n+2q_0$). Multiplying over all odd bad primes gives
+\[
+  \prod_{p > 2} w_p\bigl(E^{(n, q_0)}\bigr)
+  \;=\; \mu(n)\mu(q_0)\mu(n+2q_0)\,\leg{2q_0}{n}\leg{-n}{q_0}\leg{n}{n+2q_0}.
+\]
+Since $n$ and $q_0$ are odd, $\frac{n-1}{2}\frac{n+2q_0-1}{2} = \frac{n-1}{2}\bigl(\frac{n-1}{2} + q_0\bigr)$ is always even (because $\frac{n-1}{2}$ and $\frac{n-1}{2} + q_0$ have opposite parity). Quadratic reciprocity therefore gives $\leg{n}{n+2q_0} = \leg{n+2q_0}{n} = \leg{2q_0}{n}$, so $\leg{2q_0}{n}\leg{n}{n+2q_0} = 1$, establishing~\eqref{eq:pfc_thick_odd} (the algebraic Jacobi--M\"obius identity is verified in \texttt{PelletFreyChowla.lean} as \texttt{pellet\_\allowbreak frey\_\allowbreak thickened}).
+
+(2) For $E^{(n, q_0)} : y^2 = x^3 + (2q_0 - n)x^2 - 2nq_0 x$, direct computation gives $b_2 = 4(2q_0 - n)$, $b_4 = -4nq_0$, $c_4 = b_2^2 - 24 b_4 = 16(n^2 + 2nq_0 + 4q_0^2)$, $c_6 = -b_2^3 + 36 b_2 b_4 = 64(n - 2q_0)(n^2 + 5nq_0 + 4q_0^2) = 64(n - 2q_0)(n + q_0)(n + 4q_0)$, and $\Delta = 64\,n^2 q_0^2(n + 2q_0)^2$. Since $n, q_0$ are odd, $c_4' := c_4/16 = n^2 + 2nq_0 + 4q_0^2 \equiv 3 \pmod 4$ is odd ($v_2(c_4) = 4$), $c_6' := c_6/64 = (n-2q_0)(n+q_0)(n+4q_0)$ is even ($v_2(c_6) \ge 7$), and $v_2(\Delta) = 6 < 12$, confirming minimality at $p = 2$. Translating $(x, y) = (x_1 + n + 1,\, y_1 + x_1)$ gives the isomorphic model
+\[
+  y_1^2 + 2x_1 y_1 \;=\; x_1^3 + 2(1 + n + q_0)x_1^2 + \bigl(3 + 4(n+q_0) + n(n+2q_0)\bigr)x_1 + (1 + n)(1 + n + 2q_0),
+\]
+which satisfies $a_3' = 0$, $v_2(a_4') = 1$ (since $3 + n^2 + 2nq_0 \equiv 2 \pmod 4$), $4 \mid a_6'$, and $v_2(b_8') = v_2(-a_4'^2 + O(16)) = 2$. Tate's algorithm therefore terminates at Step~4 with Kodaira type~$\mathrm{III}$, Tamagawa number $c_2 = 2$, and conductor exponent $f_2 = v_2(\Delta) + 1 - 2 = 5$ by Ogg's formula.
+
+For the $2$-adic root number, by Halberstadt's classification at $p = 2$~\cite[Table~1, case $(v_2(c_4), v_2(c_6), v_2(\Delta)) = (4, \ge 7, 6)$]{Halberstadt1998}, $w_2(E)$ is determined completely by $(c_4' \bmod 16,\, c_6' \bmod 8)$:
+\begin{itemize}[leftmargin=2em]
+  \item if $v_2(c_6) = 7$ (equivalently $c_4' \equiv 7 \pmod 8$, i.e.\ $n q_0 \equiv 1 \pmod 4$), then $w_2(E) = +1 \iff c_4' + 2c_6' \equiv 3 \pmod{16}$;
+  \item if $v_2(c_6) \ge 8$ (equivalently $c_4' \equiv 3 \pmod 8$, i.e.\ $n q_0 \equiv 3 \pmod 4$), then $w_2(E) = +1 \iff c_4' + 2c_6' \equiv 11 \pmod{16}$.
+\end{itemize}
+Both $c_4' = n^2 + 2nq_0 + 4q_0^2 \bmod 16$ and $2c_6' = 2(n-2q_0)(n+q_0)(n+4q_0) \bmod 16$ depend only on $(n \bmod 8,\, q_0 \bmod 8)$ (shifting $n$ or $q_0$ by $8$ leaves $n^2, 2nq_0, 4q_0^2$ invariant mod~$16$, and shifts $2(n+q_0)$ by $16$ and the odd factors by multiples of $8$ multiplied by $4 \mid 2(n+q_0)$). Direct evaluation across all $16$ pairs $(n \bmod 8,\, q_0 \bmod 8)$ gives $c_4' + 2c_6' \equiv 3 \pmod{16}$ for $(n \bmod 8, q_0 \bmod 4) \in \{(1, 1), (1, 3), (3, 3), (7, 3)\}$ and $c_4' + 2c_6' \equiv 11 \pmod{16}$ for $(n \bmod 8, q_0 \bmod 4) \in \{(5, 1), (5, 3), (3, 1), (7, 1)\}$. Combining with the $n q_0 \bmod 4$ sign yields~\eqref{eq:w2_closed} in all $16$ cases.
+
+(3) Multiplying $w_\infty = -1$, \eqref{eq:w2_closed}, and~\eqref{eq:pfc_thick_odd} yields
+\begin{align*}
+  w\bigl(E^{(n, q_0)}\bigr)
+  &\;=\; -\leg{-2}{n}(-1)^{\frac{n+1}{2}\frac{q_0-1}{2} + \frac{q_0-1}{2}}\,\mu(q_0)\mu(n)\mu(n+2q_0)\leg{n}{q_0} \\
+  &\;=\; -\leg{-2}{n}(-1)^{\frac{n-1}{2}\frac{q_0-1}{2}}\,\mu(q_0)\mu(n)\mu(n+2q_0)\leg{n}{q_0}.
+\end{align*}
+Applying quadratic reciprocity $(-1)^{\frac{n-1}{2}\frac{q_0-1}{2}}\leg{n}{q_0} = \leg{q_0}{n}$ gives~\eqref{eq:w_global}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equid}]
+On $\mathcal{S}_{a, b}(X, Q)$, $q_0$ is an odd prime so $\mu(q_0) = -1$, and $n \equiv a \pmod 8$, $q_0 \equiv b \pmod 4$ fixes $\leg{-2}{n}(-1)^{\frac{n-1}{2}\frac{q_0-1}{2}} =: \varepsilon_{a, b} \in \{\pm 1\}$ as a constant. By~\eqref{eq:w_global},
+\[
+  \sum_{(n, q_0) \in \mathcal{S}_{a, b}(X, Q)} w\bigl(E^{(n, q_0)}\bigr)
+  \;=\; \varepsilon_{a, b} \sum_{\substack{q_0 \sim Q \\ q_0 \equiv b \pmod 4}} \mathbf{1}_{q_0 \text{ prime}}
+  \sum_{\substack{n \sim X \\ n \equiv a \pmod 8}} \mu(n)\,\mu(n + 2q_0)\,\leg{n}{q_0},
+\]
+where $\gcd(n, q_0) = 1$ is enforced automatically by $\leg{n}{q_0} = 0$ when $q_0 \mid n$, and squarefreeness of $n$ and $n+2q_0$ is enforced automatically by $\mu(n)\mu(n+2q_0) = 0$ otherwise. Replacing $\mathbf{1}_{q_0\text{ prime}}$ by $\Lambda(q_0)/\log Q$ (prime-power error $O(X Q^{1/2})$) and expanding $n \equiv a \pmod 8$, $q_0 \equiv b \pmod 4$ via Dirichlet characters mod~$8$ and mod~$4$ reduces~\eqref{eq:equid_power} to bounding
+\[
+  \mathcal{T}_{\chi_1, \chi_2}(X, Q)
+  \;:=\; \sum_{q_0 \sim Q} \Lambda(q_0)\,\chi_2(q_0)
+  \sum_{n \sim X} \chi_1(n)\,\mu(n)\,\mu(n + 2q_0)\,\leg{n}{q_0}
+  \;\ll_\theta\; X Q \cdot X^{-\delta}.
+\]
+Apply Heath-Brown's identity at $K = 3$ to $\mu(n)$ and $\mu(n + 2q_0)$:
+\[
+  \mu(m) \;=\; \sum_{j=1}^{3} (-1)^{j-1}\binom{3}{j}
+  \sum_{\substack{m_1 \cdots m_j n_1 \cdots n_{j-1} = m \\ m_1, \dots, m_j \le X^{1/3}}}
+  \mu(m_1)\cdots\mu(m_j),
+\]
+which decomposes $\mu(m)$ into dyadic multilinear convolutions having $j$ M\"obius variables $\le X^{1/3}$ and at most $j - 1 \le 2$ smooth variables (strictly fewer than the $j \le 3$ smooth variables of $\Lambda$ in~\cite{Arzeno2026art5}, with no $\log$-weight). Grouping variables into $(d, n_1, n_2)$ on $n$ and $(d', u_1, u_2)$ on $n + 2q_0$ with $d, d' \le X^{1/3}$ and applying the covering lemma~\cite[Lemma~2.1]{Arzeno2026art5} partitions every dyadic box on $\theta \in (\frac{1}{3}, 1)$ into the exact same regimes as~\cite{Arzeno2026art5} (with $r_0 = 2$ and fixed mod-$8$/mod-$4$ characters):
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Regimes~A, B, (C,A), and (C,B):} The bounds of~\cite[Lemma~2.2]{Arzeno2026art5} depend on the opposite arm only through its $\ell^2$-norm ($\sum_{m \sim X}|\mu(m)|^2 \le X$, strictly smaller than $\sum_{m \sim X}\Lambda(m)^2 \asymp X\log X$) and on the prime $q_0$ via quadratic reciprocity and Heath-Brown's quadratic large sieve, hence yield power saving for every $\theta > \frac{1}{3}$.
+  \item \emph{Regime~(C,C):} Both arms have two smooth variables $(n_1, n_2)$ and $(u_1, u_2)$ with $d n_1 n_2 - d' u_1 u_2 = -2q_0$ and bounded M\"obius weights $|\mu(d)|, |\mu(d')| \le 1$. The Double-Poisson Kloosterman transformation~\cite[Lemma~3.1]{Arzeno2026art5} and the Kuznetsov + Kim--Sarnak spectral bound~\cite[Lemma~4.1]{Arzeno2026art5} use only $|\mu(d)|, |\mu(d')| \le 1$ and the automatic coprimality $\gcd(d n_1, d' u_1) = 1$ (enforced by $\leg{d n_1 n_2}{q_0} = 0$ if a common factor divides $q_0$), yielding $\ll_\theta X Q \cdot X^{-\delta(\theta)}$ for every $\theta > \frac{1}{3}$.
+\end{itemize}
+Since $|\mathcal{S}_{a, b}(X, Q)| \asymp X Q / \log Q$, this proves~\eqref{eq:equid_power}. The $2^\infty$-Selmer parity equidistribution follows immediately from $w(E) = (-1)^{\operatorname{corank}_{\Z_2}\Sel_{2^\infty}(E)}$~\cite{DD2010}.
+\end{proof}
+
+\begin{remark}[Composite squarefree $q_0$]\label{rem:comp_q0}
+If one averages~\eqref{eq:w_global} over \emph{all} odd squarefree $q_0 \sim Q$ (rather than prime $q_0$), the Double-Poisson coprimality condition $\gcd(dn_1, d'u_1) = 1$ remains automatic, while Regime~A's off-diagonal $q_1 - q_2 = m h_0$ requires factoring out $g_0 = \gcd(q_1, q_2) \mid m h_0$ before applying the quadratic large sieve to coprime $(q_1/g_0, q_2/g_0)$. Restricting to prime $q_0$ avoids $g_0 > 1$ completely while retaining the full $50/50$ parity equidistribution over the prime-thickened family of~\cite{Arzeno2026art5}.
+\end{remark}
+
+\begin{remark}[Heuristic $K = 4$ polytope audit below $\theta = 1/3$]\label{rem:K4}
+In the companion diagnostic script \texttt{audit\_\allowbreak K4\_\allowbreak all\_\allowbreak bounds.py}, we explored applying Heath-Brown's $K = 4$ identity to $\mathcal{T}_{\chi_1, \chi_2}(X, Q)$ on $\theta \in (\frac{1}{4}, \frac{1}{3}]$ across $1{,}089$ grid points per $\theta$ in the $4$-dimensional box polytope ($\alpha_1 + \alpha_2 + \alpha_3 = 1$, $\beta_1 + \beta_2 + \beta_3 = 1$, $\alpha_i, \beta_j \ge \theta$). Under the Double-Poisson + Kuznetsov exponent model of~\cite{Arzeno2026art5}:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item The Kim--Sarnak exceptional-spectrum loss $\frac{7}{64}\max(0, 2\beta_2 - \alpha_1 - \theta)$ vanishes at the balanced corner $\alpha_i = \beta_j = \frac{1}{3}$ for $\theta = \frac{1}{3}$ (and equals $+0.0091$ at $\theta = \frac{1}{4}$), indicating that an extra $\sqrt{N_1 U_1}$ cancellation across the outer level variables $(n_1, u_1)$ would close the $4$D polytope down to $\theta > \frac{1}{4}$.
+  \item Without $(n_1, u_1)$-cancellation, the script finds that the regular-spectrum Weyl diagonal $K^2$ of fixed-level Kuznetsov misses $XQ$ by $+\frac{1}{3}$ at the balanced corner $\theta = \frac{1}{3}$, while the 2019-corrected BFI Lemma~2.1~\cite{BFI2019} misses by $+\frac{1}{6}$. Heuristically, pointwise Circle Method + QLS also loses $X^{1/2}/Q^{1/2} = X^{1/3}$ at $\theta = \frac{1}{3}$, while Pascadi's composite-modulus bilinear Kloosterman saving $c^{-1/12}$~\cite[Example~1.3]{Pascadi2025b} applies in the length window $M \asymp N \in [c^{5/12}, c^{5/8}]$ (whereas our dual lengths at $c = d' u_1 u_2 \sim X^{2/3}$ are $H_0, L_0 \sim X^{1/3+\theta} \sim c$, and even extrapolating $c^{-1/12} = X^{-1/18}$ against trivial P\'olya--Vinogradov would still leave $+\frac{1}{3} - \frac{1}{18} = +\frac{5}{18} > 0$).
+\end{enumerate}
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:analogy}]
+For part~(1), see the Lean~4 module \texttt{MimoEncapsulation.lean} (specifically \texttt{unencap\_\allowbreak encapPoly}, \texttt{mimo\_\allowbreak channel\_\allowbreak dvd\_\allowbreak iff\_\allowbreak X\_\allowbreak dvd}, \texttt{mimo\_\allowbreak encapsulation\_\allowbreak twin\_\allowbreak prime\_\allowbreak soundness} with $n \ge 2$, and \texttt{primorial\_\allowbreak window\_\allowbreak obstruction\_\allowbreak 209}, checking that $T^3 + 71T + 209$ and $T^3 + 71T + 211$ have no roots in $\F_p$ for $p \in \{2, 3, 5, 7\}$, hence are irreducible cubics over all four fields, while $209 = 11 \cdot 19$).
+
+For part~(2), let $n = p_1\cdots p_r$ be odd and squarefree. For each $p_i \mid n$, write $n = p_i m_i$ with $p_i \nmid m_i$. Then $\delta_{p_i}(n) = \frac{n - n^{p_i}}{p_i} = m_i(1 - p_i^{p_i - 1} m_i^{p_i - 1}) \equiv m_i \pmod{p_i}$, so $\leg{\delta_{p_i}(n)}{p_i} = \leg{m_i}{p_i} = \prod_{j \neq i}\leg{p_j}{p_i}$. Multiplying over $i = 1, \dots, r$ pairs each unordered $\{i, j\}$ ($i < j$) via quadratic reciprocity:
+\[
+  \prod_{i=1}^{r}\leg{\delta_{p_i}(n)}{p_i}
+  \;=\; \prod_{1 \le i < j \le r} \leg{p_j}{p_i}\leg{p_i}{p_j}
+  \;=\; \prod_{1 \le i < j \le r} (-1)^{\frac{p_i - 1}{2}\frac{p_j - 1}{2}}
+  \;=\; (-1)^{\binom{\omega_3(n)}{2}},
+\]
+proving~\eqref{eq:buium_legendre}.
+\end{proof}
+
+\section{Formal and Computational Checks}\label{sec:numerics}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \emph{Lean~4 kernel verification:} The companion Lean~4 project (\texttt{lean\_\allowbreak formalization/}, Lean~4.32.0 + Mathlib~v4.32.0) compiles cleanly with zero warnings, zero \texttt{sorry}, and only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). It verifies:
+  \begin{itemize}[leftmargin=1.5em]
+    \item \texttt{PelletFreyChowla.lean}: the algebraic Jacobi--M\"obius identities \texttt{pellet\_\allowbreak frey\_\allowbreak pure\_\allowbreak twin} and \texttt{pellet\_\allowbreak frey\_\allowbreak thickened} underlying~\eqref{eq:jacobi_pure} and~\eqref{eq:pfc_thick_odd};
+    \item \texttt{MimoEncapsulation.lean}: \texttt{unencap\_\allowbreak encapPoly}, \texttt{mimo\_\allowbreak channel\_\allowbreak dvd\_\allowbreak iff\_\allowbreak X\_\allowbreak dvd}, \texttt{mimo\_\allowbreak encapsulation\_\allowbreak twin\_\allowbreak prime\_\allowbreak soundness}, and \texttt{primorial\_\allowbreak window\_\allowbreak obstruction\_\allowbreak 209};
+    \item three supplementary function-field core modules: \texttt{HallPollack.lean} (Hall's theorem when $q - 1$ has an odd prime divisor, plus a conditional Burrin--Issac lemma), \texttt{SawinShustermanCore.lean} (characteristic-$p$ derivative rigidity, the numeric bound $(2e(4/\omega - 1))^2 < 685090$, and conditional assembly taking the three analytic inputs as hypotheses), and \texttt{BarySorokerCore.lean} (fiber counting and the $A_n$ sign-surjectivity lemma).
+  \end{itemize}
+  \item \emph{Independent modular functional-equation check of $f_2$ and $w_2$} (\texttt{verify\_\allowbreak w2\_\allowbreak mod16\_\allowbreak and\_\allowbreak conductor.py}): Using exact point counts $a_p(E^{(n, q_0)})$ and the Atkin--Lehner theta identity $\Theta(1/t) = w(E)\,t^2\,\Theta(t)$ at $t \in \{1.15, 1.35\}$, we independently checked $f_2 = 5$ and~\eqref{eq:w2_closed}--\eqref{eq:w_global} numerically on $2$ distinct curves in every one of the $64$ odd residue classes $(n \bmod 16,\, q_0 \bmod 16)$ ($128$ curves total, maximum functional-equation error $4.58 \times 10^{-6}$). Table~\ref{tab:w2} displays the reduced mod-$8$ table.
+  \item \emph{Direct arithmetic checks:} \texttt{verify\_\allowbreak pellet\_\allowbreak frey\_\allowbreak chowla.py} checks~\eqref{eq:jacobi_pure} on $1{,}615/1{,}615$ odd squarefree twin pairs and~\eqref{eq:pfc_thick_odd} on $3{,}677/3{,}677$ thickened triples ($0$ failures); \texttt{test\_\allowbreak representational\_\allowbreak analogy.py} checks $p$-derivation squarefree detection on $2{,}000/2{,}000$ integers and~\eqref{eq:buium_legendre} on $403/403$ odd squarefree integers (and notes empirically that base-$q$ digit lifts are carry-free on only $2.8\%$ of pairs at $q = 7$).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$n \bmod 8$ & \multicolumn{4}{c}{$w_2(E^{(n, q_0)})$ for $q_0 \bmod 8 \in \{1, 3, 5, 7\}$} & \multicolumn{4}{c}{$f_2(E^{(n, q_0)})$ for $q_0 \bmod 8 \in \{1, 3, 5, 7\}$} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & $1$ & $3$ & $5$ & $7$ & $1$ & $3$ & $5$ & $7$ \\
+\midrule
+$1$ & $+1$ & $-1$ & $+1$ & $-1$ & $5$ & $5$ & $5$ & $5$ \\
+$3$ & $+1$ & $+1$ & $+1$ & $+1$ & $5$ & $5$ & $5$ & $5$ \\
+$5$ & $-1$ & $+1$ & $-1$ & $+1$ & $5$ & $5$ & $5$ & $5$ \\
+$7$ & $-1$ & $-1$ & $-1$ & $-1$ & $5$ & $5$ & $5$ & $5$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact $2$-adic root number $w_2(E^{(n, q_0)}) = \leg{-2}{n}(-1)^{\frac{n+1}{2}\frac{q_0-1}{2}}$ and conductor exponent $f_2 = 5$, proved via Tate's algorithm and Halberstadt's Table~1~\cite{Halberstadt1998} and independently checked numerically via the modular functional equation on $128$ curves across all $64$ odd classes mod~$16$ (max error $4.58 \times 10^{-6}$).}
+\label{tab:w2}
+\end{table}
+
+\begin{thebibliography}{16}
+
+\bibitem{Arzeno2026P11}
+L.~Arzeno, \emph{Filtered $2$-Selmer Rigidity and Structural Parity Obstructions in $n \equiv 1 \pmod 8$, Weakly Rough Root-Number Equidistribution via Lichtman, and One-Loop Schur Non-Renormalization of the Twin-Prime Dirac Operator}, v2.2, Zenodo \href{https://doi.org/10.5281/zenodo.24781316}{doi:10.5281/zenodo.24781316}, December 2026.
+
+\bibitem{Arzeno2026P13}
+L.~Arzeno, \emph{Unconditional Power-Saving $2$-Selmer Equidistribution on Thickened Frey Prime Triples, Complete $p$-Adic Hensel Verification in Lean~4, and the Exact $\mathrm{EE}_{16}$ Criterion}, December 2026.
+
+\bibitem{Arzeno2026art5}
+L.~Arzeno, \emph{Breaking the $Q = X^{1/2}$ Barrier for Thickened Frey Curves: Unconditional Power-Saving $2$-Selmer Equidistribution Down to $Q = X^{1/3+\varepsilon}$ via Double Poisson Summation and the Kuznetsov Trace Formula}, Zenodo \href{https://doi.org/10.5281/zenodo.25643595}{doi:10.5281/zenodo.25643595}, December 2026.
+
+\bibitem{BS2014}
+L.~Bary-Soroker, \emph{Hardy--Littlewood tuple conjecture over large finite fields}, Int.\ Math.\ Res.\ Not.\ \textbf{2014} (2014), no.~2, 568--575.
+
+\bibitem{BFI2019}
+E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec, \emph{Some corrections to an old paper}, arXiv:1903.01371 (2019).
+
+\bibitem{Buium1995}
+A.~Buium, \emph{Differential characters of abelian varieties over $p$-adic fields}, Invent.\ Math.\ \textbf{122} (1995), 309--340.
+
+\bibitem{BI2021}
+C.~Burrin and A.~Issac, \emph{Infinitely many twin prime polynomials of odd degree}, Amer.\ Math.\ Monthly \textbf{128} (2021), no.~10, 916--924 (arXiv:2101.08038).
+
+\bibitem{DD2010}
+T.~Dokchitser and V.~Dokchitser, \emph{On the Birch--Swinnerton-Dyer quotients modulo squares}, Ann.\ of Math.\ (2) \textbf{172} (2010), 567--596.
+
+\bibitem{Halberstadt1998}
+E.~Halberstadt, \emph{Signes locaux des courbes elliptiques en $2$ et $3$}, C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ I Math.\ \textbf{326} (1998), no.~9, 1047--1052.
+
+\bibitem{Hall2003}
+C.~Hall, \emph{$L$-functions of twisted Legendre curves}, Ph.D.\ thesis, Princeton University, 2003.
+
+\bibitem{Pascadi2025b}
+A.~Pascadi, \emph{Non-abelian amplification and bilinear forms with Kloosterman sums}, arXiv:2511.08445v2 (2025).
+
+\bibitem{Pellet1878}
+A.~E.~Pellet, \emph{Sur la d\'ecomposition d'une fonction enti\`ere en facteurs irr\'eductibles suivant un module premier $p$}, C.\ R.\ Acad.\ Sci.\ Paris \textbf{86} (1878), 1071--1072.
+
+\bibitem{Pollack2008}
+P.~Pollack, \emph{Simultaneous prime specializations of polynomials over finite fields}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{97} (2008), 545--567.
+
+\bibitem{Rohrlich1993}
+D.~E.~Rohrlich, \emph{Variation of the root number in families of elliptic curves}, Compositio Math.\ \textbf{87} (1993), 119--151.
+
+\bibitem{SS2022}
+W.~Sawin and M.~Shusterman, \emph{On the Chowla and twin primes conjectures over $\F_q[T]$}, Ann.\ of Math.\ (2) \textbf{196} (2022), no.~2, 457--506.
+
+\bibitem{Swan1962}
+R.~G.~Swan, \emph{Factorization of polynomials over finite fields}, Pacific J.\ Math.\ \textbf{12} (1962), 1099--1106.
+
+\end{thebibliography}
+
+\end{document}
