@@ -4,7 +4,7 @@
 **Date:** December 26, 2026 (`v1.0.0`)  
 **MSC 2020:** `Primary 11G05, 11N37; Secondary 11N36, 11T55, 11L05`  
 **Repository:** https://github.com/LeonardoArzeno/pellet-frey-chowla-parity-equidistribution  
-**Zenodo DOI:** *(pending publication)*
+**Zenodo DOI:** [10.5281/zenodo.25671211](https://doi.org/10.5281/zenodo.25671211) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25671211.svg)](https://doi.org/10.5281/zenodo.25671211)
 
 ## Overview
 
