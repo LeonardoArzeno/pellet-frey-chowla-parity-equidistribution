@@ -1,10 +1,10 @@
 # The Pellet–Frey–Chowla Root-Number Identity, Power-Saving Parity Equidistribution for Thickened Frey Curves Down to θ > 1/3, and Elementary Obstructions in the F_q[T] ↔ Z Analogy
 
 **Author:** Leonardo Arzeno ([ORCID 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
-**Date:** December 26, 2026 (`v1.0.0`)  
+**Date:** December 26, 2026 (`v1.0.1`)  
 **MSC 2020:** `Primary 11G05, 11N37; Secondary 11N36, 11T55, 11L05`  
 **Repository:** https://github.com/LeonardoArzeno/pellet-frey-chowla-parity-equidistribution  
-**Zenodo DOI:** [10.5281/zenodo.25671211](https://doi.org/10.5281/zenodo.25671211) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25671211.svg)](https://doi.org/10.5281/zenodo.25671211)
+**Zenodo DOI:** [10.5281/zenodo.25700162](https://doi.org/10.5281/zenodo.25700162) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25700162.svg)](https://doi.org/10.5281/zenodo.25700162)
 
 ## Overview
 
@@ -18,8 +18,8 @@ Theorems 1.1, 1.2, and 1.4 are completely self-contained and unconditional (rely
 
 | File | Size (bytes) | MD5 |
 |---|---:|---|
-| `paper/ArtigoB_Pellet_Frey_Chowla_Root_Number_Equidistribution_and_Function_Field_Analogy.pdf` | 570,218 | `96DA7F25E0344885371E96AC46AB9FC7` |
-| `paper/ArtigoB_Pellet_Frey_Chowla_Root_Number_Equidistribution_and_Function_Field_Analogy.tex` | 35,113 | `9E44DA6B4DB9AB67C477DD1BAF3D459C` |
+| `paper/ArtigoB_Pellet_Frey_Chowla_Root_Number_Equidistribution_and_Function_Field_Analogy.pdf` | 572,105 | `31A80F483970730F09BE98B26589AF5E` |
+| `paper/ArtigoB_Pellet_Frey_Chowla_Root_Number_Equidistribution_and_Function_Field_Analogy.tex` | 35,621 | `2D1654132124BE253C74C42A9A34CF71` |
 | `scripts/verify_pellet_frey_chowla.py` | 6,509 | `86A73A15875996F4C5F6D35715CE39B6` |
 | `scripts/verify_w2_mod16_and_conductor.py` | 12,548 | `F46A9244740BD73D0B184A164F1C832D` |
 | `scripts/test_representational_analogy.py` | 10,655 | `3624A88FFA008ED1232A7FEECFB64A39` |

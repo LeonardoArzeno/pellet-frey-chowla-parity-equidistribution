@@ -71,7 +71,7 @@ Over the polynomial ring $\F_q[T]$ ($q$ an odd prime power of characteristic $p$
 \end{equation}
 where $\chi_2 : \F_q^\times \to \{\pm 1\}$ is the quadratic character of $\F_q^\times$ and $\operatorname{disc}(f) = (-1)^{\binom{\deg f}{2}}\operatorname{Res}(f, f')$.
 
-Over $\Z$, the linear polynomial derivative $f \mapsto f'$ has no direct linear counterpart, and natural nonlinear substitutes such as Buium's $p$-derivation $\delta_p(n) = (n - n^p)/p$~\cite{Buium1995} fail to reproduce $\mu(n)$ via a Legendre resultant (Theorem~\ref{thm:analogy}(2)). However, an elliptic curve over $\Q$ with multiplicative reduction at the odd prime divisors of $n(n+2)$ assigns a local root number $w_p \in \{\pm 1\}$ at each bad prime $p$~\cite{Rohrlich1993}, encoding split vs.\ non-split multiplicative reduction by a Legendre symbol. Our first main result shows that for the twin-prime Frey curves $E^{(n, 1)}$ and their thickened family $E^{(n, q_0)}$~\cite{Arzeno2026art5}, quadratic reciprocity cancels all extraneous Legendre symbols and produces an exact $\Z$-analogue of~\eqref{eq:pellet}.
+Over $\Z$, the linear polynomial derivative $f \mapsto f'$ has no direct linear counterpart, and natural nonlinear substitutes such as Buium's $p$-derivation $\delta_p(n) = (n - n^p)/p$~\cite{Buium1995} fail to reproduce $\mu(n)$ via a Legendre resultant (Theorem~\ref{thm:analogy}(2)). However, an elliptic curve over $\Q$ with multiplicative reduction at the odd prime divisors of $n(n+2)$ assigns a local root number $w_p \in \{\pm 1\}$ at each bad prime $p$~\cite{Rohrlich1993} (cf.\ Helfgott's general analysis of average root numbers in families of elliptic curves~\cite{Helfgott2009}), encoding split vs.\ non-split multiplicative reduction by a Legendre symbol. Our first main result shows that for the twin-prime Frey curves $E^{(n, 1)}$ and their thickened family $E^{(n, q_0)}$~\cite{Arzeno2026art5}, quadratic reciprocity cancels all extraneous Legendre symbols and produces an exact $\Z$-analogue of~\eqref{eq:pellet}.
 
 \begin{theorem}[Pure Pellet--Frey--Chowla identity; Jacobi--M\"obius identity verified in Lean~4]\label{thm:pfc_pure}
 Let $n \ge 1$ be an odd integer such that $n$ and $n+2$ are squarefree, and consider the twin-prime Frey elliptic curve
@@ -207,10 +207,10 @@ Apply Heath-Brown's identity at $K = 3$ to $\mu(n)$ and $\mu(n + 2q_0)$:
   \sum_{\substack{m_1 \cdots m_j n_1 \cdots n_{j-1} = m \\ m_1, \dots, m_j \le X^{1/3}}}
   \mu(m_1)\cdots\mu(m_j),
 \]
-which decomposes $\mu(m)$ into dyadic multilinear convolutions having $j$ M\"obius variables $\le X^{1/3}$ and at most $j - 1 \le 2$ smooth variables (strictly fewer than the $j \le 3$ smooth variables of $\Lambda$ in~\cite{Arzeno2026art5}, with no $\log$-weight). Grouping variables into $(d, n_1, n_2)$ on $n$ and $(d', u_1, u_2)$ on $n + 2q_0$ with $d, d' \le X^{1/3}$ and applying the covering lemma~\cite[Lemma~2.1]{Arzeno2026art5} partitions every dyadic box on $\theta \in (\frac{1}{3}, 1)$ into the exact same regimes as~\cite{Arzeno2026art5} (with $r_0 = 2$ and fixed mod-$8$/mod-$4$ characters):
+which decomposes $\mu(m)$ into dyadic multilinear convolutions having $j$ M\"obius variables $\le X^{1/3}$ and at most $j - 1 \le 2$ smooth variables (strictly fewer than the $j \le 3$ smooth variables of $\Lambda$ in~\cite{Arzeno2026art5}, with no $\log$-weight). Applying the covering lemma~\cite[Lemma~2.1]{Arzeno2026art5} partitions every dyadic box on $\theta \in (\frac{1}{3}, 1)$ into the exact same regimes as~\cite{Arzeno2026art5} (with $r_0 = 2$ and fixed mod-$8$/mod-$4$ characters):
 \begin{itemize}[leftmargin=2em]
   \item \emph{Regimes~A, B, (C,A), and (C,B):} The bounds of~\cite[Lemma~2.2]{Arzeno2026art5} depend on the opposite arm only through its $\ell^2$-norm ($\sum_{m \sim X}|\mu(m)|^2 \le X$, strictly smaller than $\sum_{m \sim X}\Lambda(m)^2 \asymp X\log X$) and on the prime $q_0$ via quadratic reciprocity and Heath-Brown's quadratic large sieve, hence yield power saving for every $\theta > \frac{1}{3}$.
-  \item \emph{Regime~(C,C):} Both arms have two smooth variables $(n_1, n_2)$ and $(u_1, u_2)$ with $d n_1 n_2 - d' u_1 u_2 = -2q_0$ and bounded M\"obius weights $|\mu(d)|, |\mu(d')| \le 1$. The Double-Poisson Kloosterman transformation~\cite[Lemma~3.1]{Arzeno2026art5} and the Kuznetsov + Kim--Sarnak spectral bound~\cite[Lemma~4.1]{Arzeno2026art5} use only $|\mu(d)|, |\mu(d')| \le 1$ and the automatic coprimality $\gcd(d n_1, d' u_1) = 1$ (enforced by $\leg{d n_1 n_2}{q_0} = 0$ if a common factor divides $q_0$), yielding $\ll_\theta X Q \cdot X^{-\delta(\theta)}$ for every $\theta > \frac{1}{3}$.
+  \item \emph{Regime~(C,C):} Grouping the M\"obius variables into $d = \prod_{i=1}^j m_i$ on $n$ and $d' = \prod_{i=1}^{j'} m'_i$ on $n + 2q_0$, the covering lemma~\cite[Lemma~2.1]{Arzeno2026art5} restricts Regime~(C,C) to $d, d' < X^\eta$ with two smooth variables $(n_1, n_2)$ and $(u_1, u_2)$ satisfying $d n_1 n_2 - d' u_1 u_2 = -2q_0$, carrying convolution weights $|c_d| \le \tau_3(d)$ and $|c'_{d'}| \le \tau_3(d')$ (both $\ll_\varepsilon X^\varepsilon$, absorbed into $X^{O(\eta)}$). The Double-Poisson Kloosterman transformation~\cite[Lemma~3.1]{Arzeno2026art5} and the Kuznetsov + Kim--Sarnak spectral bound~\cite[Lemma~4.1]{Arzeno2026art5} use only $d, d' < X^\eta$, divisor-bounded weights $|c_d|, |c'_{d'}| \ll_\varepsilon X^\varepsilon$, and the automatic coprimality $\gcd(d n_1, d' u_1) = 1$ (enforced by $\leg{d n_1 n_2}{q_0} = 0$ if a common factor divides $q_0$), yielding $\ll_\theta X Q \cdot X^{-\delta(\theta)}$ for every $\theta > \frac{1}{3}$.
 \end{itemize}
 Since $|\mathcal{S}_{a, b}(X, Q)| \asymp X Q / \log Q$, this proves~\eqref{eq:equid_power}. The $2^\infty$-Selmer parity equidistribution follows immediately from $w(E) = (-1)^{\operatorname{corank}_{\Z_2}\Sel_{2^\infty}(E)}$~\cite{DD2010}.
 \end{proof}
@@ -303,6 +303,9 @@ E.~Halberstadt, \emph{Signes locaux des courbes elliptiques en $2$ et $3$}, C.\ 
 
 \bibitem{Hall2003}
 C.~Hall, \emph{$L$-functions of twisted Legendre curves}, Ph.D.\ thesis, Princeton University, 2003.
+
+\bibitem{Helfgott2009}
+H.~A.~Helfgott, \emph{On the behaviour of root numbers in families of elliptic curves}, arXiv:math/0408141v3 (2009).
 
 \bibitem{Pascadi2025b}
 A.~Pascadi, \emph{Non-abelian amplification and bilinear forms with Kloosterman sums}, arXiv:2511.08445v2 (2025).
